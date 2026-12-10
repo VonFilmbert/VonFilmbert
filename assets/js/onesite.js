@@ -13,7 +13,7 @@
 			image: "images/DieAlteLeier0.jpg",
 			description: "So heißt mein Abschlussfilm als Mediengestalter. Es geht um einen immer wieder aufkochenden Streit in einer Beziehung und ist mein erster Solo-Kurzfilm. Mein erster Kurzfilm, Wahnsinn. Er hält nicht nur als mein Abschlussfilm her, sondern hat sich während der Dreharbeiten auch wirklich zum kleinen Herzensprojekt entwickelt. Bei diesem Film ist es wichtig zu erwähnen, dass ich durch die Prüfungsauflagen nur 24 Arbeitszeitstunden zur Verfügung hatte. Die vergingen wie im Flug! Ich bin sehr stolz auf das Ergebnis und freue mich, dass ich die Möglichkeit hatte, diesen Film zu realisieren. Ich hoffe, dass er euch gefällt! Musik: Lohrge!",
 			role: "Drehbuch, Regie, Kamera, Schnitt, Ton",
-			tools: "Sony ZvE10, Adobe Premiere Pro,Davinci Resolve",
+			tools: "Sony ZvE10, Adobe Premiere Pro, Davinci Resolve",
 			videos: [{ label: "Die Alte Leier ansehen", url: "https://drive.google.com/file/d/1wc9IwZt5WFN5PhTPXfICWKMQncMKfk1C/preview" }]
 		},
 		{
@@ -98,6 +98,33 @@
 			videos: [{ label: "Die Große Runde ansehen", url: "https://drive.google.com/file/d/1rcjTKtrs-evdROeb95HCEkV1h7M6IgWT/preview" }]
 		},
 	];
+
+	const lowResolutionImageByFilename = new Map([
+		["Family-14(1).jpg", "Family-14(1).jpg"],
+		["Kopie von wienerneustadt-32.jpg", "Kopie von wienerneustadt-32.jpg"],
+		["Kopie von LessonerHannover-03.jpg", "Kopie von LessonerHannover-03.jpg"],
+		["bw-3.jpg", "bw-3.jpg"],
+		["bw-1.jpg", "bw-1.jpg"],
+		["bw-2.jpg", "bw-2.jpg"],
+		["Kopie von Fürth-02.jpg", "Kopie von Fürth-02.jpg"],
+		["lessonerchemnitz-06-2.jpg", "lessonerchemnitz-06-2.jpg"],
+		["frachter.jpg", "frachter.jpg"],
+		["Zimestal-2.jpg", "Zimestal-2.jpg"],
+		["DieAlteLeier0.jpg", "DieAlteLeier0.jpg"],
+		["keineszene.jpg", "keineszene.jpg"],
+		["Moonlighter_FrozenLasanga_20250.jpg", "Moonlighter_FrozenLasanga_20250.jpg"],
+		["SKATE.jpg", "SKATE.jpg"]
+	]);
+
+	function configurePreviewImage(image, fullResolutionPath = image.dataset.fullSrc || image.getAttribute("src")) {
+		if (!fullResolutionPath) return;
+		const filename = fullResolutionPath.slice(fullResolutionPath.lastIndexOf("/") + 1);
+		const lowResolutionFilename = lowResolutionImageByFilename.get(filename);
+		image.dataset.fullSrc = fullResolutionPath;
+		image.src = lowResolutionFilename
+			? `images/lowres/${lowResolutionFilename}`
+			: fullResolutionPath;
+	}
 
 	const layoutStorageKey = "filmbert-polaroid-layout-v1";
 	const drawingStorageKey = "filmbert-drawings-v1";
@@ -237,6 +264,8 @@
 	const drawingCanvas = document.getElementById("drawing-canvas");
 	const drawingTool = document.getElementById("drawing-tool");
 	const resetPolaroidsButtons = Array.from(document.querySelectorAll(".reset-layout-button"));
+	document.querySelectorAll(".room-photo img, .intro-bio-polaroid img, .about-polaroid img")
+		.forEach(image => configurePreviewImage(image));
 	const photoViewer = document.getElementById("photo-viewer");
 	const photoViewerImage = document.getElementById("photo-viewer-image");
 	const photoViewerClose = photoViewer.querySelector(".photo-viewer-close");
@@ -682,7 +711,7 @@
 			const imageWrap = document.createElement("span");
 			imageWrap.className = "polaroid-image";
 			const image = document.createElement("img");
-			image.src = project.image;
+			configurePreviewImage(image, project.image);
 			image.alt = "";
 			image.loading = "lazy";
 			image.draggable = false;
@@ -732,7 +761,7 @@
 
 	function openPhotoViewer(photoButton) {
 		const image = photoButton.querySelector("img");
-		photoViewerImage.src = image.src;
+		photoViewerImage.src = image.dataset.fullSrc || image.src;
 		photoViewerImage.alt = photoButton.dataset.photoAlt || photoButton.getAttribute("aria-label");
 		setFilmbertText(photoViewer.querySelector("figcaption"), photoButton.dataset.photoCaption || 'Aus "Das was da noch so ist"');
 		photoViewer.showModal();
