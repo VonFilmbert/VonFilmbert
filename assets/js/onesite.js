@@ -63,7 +63,7 @@
 			image: "images/Skatenacht1.JPG",
 			description: "Der \"Brettern e.V.\" ist ein Weimarer Skateverein. Einmal jährlich veranstalten sie die \"Skatenacht\" – ein Tag voller Skateaktion auf dem Theaterplatz unter Aufsicht von Goethe und Schiller.",
 			role: "Kamera, Schnitt, Ton, Effekte, Regie",
-			tools: "Sony ZvE10, premiere pro",
+			tools: "Sony ZvE10, Premiere pro",
 			videos: [{ label: "Aftermovie ansehen", url: "https://www.youtube-nocookie.com/embed/7DUhpMvTW_Y?rel=0" }]
 		},
 		
@@ -74,7 +74,7 @@
 			image: "images/Skatenacht2.JPG",
 			description: "Der \"Brettern e.V.\" ist ein Weimarer Skateverein. Einmal jährlich veranstalten sie die \"Skatenacht\" – ein Tag voller Skateaktion auf dem Theaterplatz unter Aufsicht von Goethe und Schiller.",
 			role: "Kamera, Schnitt, Ton, Effekte, Regie",
-			tools: "Sony ZvE10, premiere pro",
+			tools: "Sony ZvE10, Premiere pro",
 			videos: [{ label: "Aftermovie ansehen", url: "https://www.youtube-nocookie.com/embed/pETrNhcFLJ0?rel=0" }]
 		},
 		{
@@ -94,7 +94,7 @@
 			image: "images/DieGroßeRunde.jpg",
 			description: "Im Herbst 2023 war ich mit Freunden von mir, der Band Frachter, auf Tour. Daraus entstand eine Dokumentation über die Band, Musik, Subkultur, Freundschaft und und und.",
 			role: "Kamera, Schnitt, Ton, Effekte, Regie",
-			tools: "Sony ZvE10, prmeiere pro,",
+			tools: "Sony ZvE10, Premiere pro",
 			videos: [{ label: "Die Große Runde ansehen", url: "https://drive.google.com/file/d/1rcjTKtrs-evdROeb95HCEkV1h7M6IgWT/preview" }]
 		},
 	];
@@ -343,9 +343,24 @@
 			activeStroke = null;
 			saveDrawings();
 		}
+		updateBioDrawingPreview();
 		drawingTool.setAttribute("aria-pressed", String(drawingMode));
 		drawingTool.setAttribute("aria-label", drawingMode ? "Zeichenstift deaktivieren" : "Zeichenstift aktivieren");
 		document.body.classList.toggle("drawing-mode", drawingMode);
+	}
+
+	function updateBioDrawingPreview() {
+		const previewPolaroids = [introBioPolaroid, aboutPolaroid];
+		let showingContract = false;
+		previewPolaroids.forEach(polaroid => {
+			const image = polaroid.querySelector("img");
+			const isHovering = drawingMode && polaroid.matches(":hover");
+			if (image.getAttribute("src") !== (isHovering ? "images/Arbeitsvertrag.png" : polaroid.dataset.originalImage)) {
+				image.src = isHovering ? "images/Arbeitsvertrag.png" : polaroid.dataset.originalImage;
+			}
+			if (isHovering) showingContract = true;
+		});
+		document.body.classList.toggle("drawing-over-contract", showingContract);
 	}
 
 	function isDrawingControl(target) {
@@ -736,6 +751,9 @@
 	});
 	const introBioPolaroid = document.querySelector(".intro-bio-polaroid");
 	const portraitFrame = document.getElementById("portrait-frame");
+	introBioPolaroid.dataset.originalImage = introBioPolaroid.querySelector("img").getAttribute("src");
+	introBioPolaroid.addEventListener("pointerenter", updateBioDrawingPreview);
+	introBioPolaroid.addEventListener("pointerleave", updateBioDrawingPreview);
 	applySavedDragPosition(introBioPolaroid, getSavedLayoutItem("intro-bio-polaroid"));
 	makeMovable(introBioPolaroid, introBioPolaroid.parentElement, "intro-bio-polaroid", updatePortraitFrameState);
 	updatePortraitFrameState();
@@ -765,6 +783,9 @@
 		saveDrawings();
 	});
 	const aboutPolaroid = document.querySelector(".about-polaroid");
+	aboutPolaroid.dataset.originalImage = aboutPolaroid.querySelector("img").getAttribute("src");
+	aboutPolaroid.addEventListener("pointerenter", updateBioDrawingPreview);
+	aboutPolaroid.addEventListener("pointerleave", updateBioDrawingPreview);
 	aboutPolaroid.addEventListener("click", () => openPhotoViewer(aboutPolaroid));
 	photoViewerClose.addEventListener("click", () => photoViewer.close());
 	photoViewer.addEventListener("click", event => {

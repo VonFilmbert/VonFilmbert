@@ -398,6 +398,8 @@ button { font: inherit; }
 	opacity: .9;
 }
 
+body.drawing-over-contract .site-doodle { stroke: #000; }
+
 body.drawing-mode { cursor: crosshair; user-select: none; touch-action: none; }
 
 .drawing-toolbar {
