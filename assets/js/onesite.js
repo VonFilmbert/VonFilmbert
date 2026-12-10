@@ -103,17 +103,24 @@
 		["Family-14(1).jpg", "Family-14(1).jpg"],
 		["Kopie von wienerneustadt-32.jpg", "Kopie von wienerneustadt-32.jpg"],
 		["Kopie von LessonerHannover-03.jpg", "Kopie von LessonerHannover-03.jpg"],
+		["Komische Vögel im Grunewald-05.jpg", "Komische Vögel im Grunewald-05.jpg"],
 		["bw-3.jpg", "bw-3.jpg"],
 		["bw-1.jpg", "bw-1.jpg"],
 		["bw-2.jpg", "bw-2.jpg"],
+		["Kopie von Bndfotosfrachter-19.jpg", "Kopie von Bndfotosfrachter-19.jpg"],
 		["Kopie von Fürth-02.jpg", "Kopie von Fürth-02.jpg"],
 		["lessonerchemnitz-06-2.jpg", "lessonerchemnitz-06-2.jpg"],
 		["frachter.jpg", "frachter.jpg"],
 		["Zimestal-2.jpg", "Zimestal-2.jpg"],
 		["DieAlteLeier0.jpg", "DieAlteLeier0.jpg"],
+		["FrachterUmarella.jpg", "FrachterUmarella.jpg"],
 		["keineszene.jpg", "keineszene.jpg"],
 		["Moonlighter_FrozenLasanga_20250.jpg", "Moonlighter_FrozenLasanga_20250.jpg"],
-		["SKATE.jpg", "SKATE.jpg"]
+		["SKATE.jpg", "SKATE.jpg"],
+		["Skatenacht1.JPG", "Skatenacht1.jpg"],
+		["Skatenacht2.JPG", "Skatenacht2.jpg"],
+		["Atmenunterwasser.JPG", "Atmenunterwasser.jpg"],
+		["DieGroßeRunde.jpg", "DieGroßeRunde.jpg"]
 	]);
 
 	function configurePreviewImage(image, fullResolutionPath = image.dataset.fullSrc || image.getAttribute("src")) {
