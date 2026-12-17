@@ -17,12 +17,12 @@
 			videos: [{ label: "Die Alte Leier ansehen", url: "https://drive.google.com/file/d/1wc9IwZt5WFN5PhTPXfICWKMQncMKfk1C/preview" }]
 		},
 		{
-			title: "Murx. - Dysutopie",
+			title: "murx. - Dysutopie",
 			date: "März 2026",
 			category: "Musikvideo",
 			image: "images/murxdysutopie.jpg",
-			description: "Ein Musikvideo für meine Band \"murx.\" zu unserem Song: Dysutopie.",
-			role: "Drehbuch, Regie, Kamera, Schnitt, Effekte",
+			description: "Ein Musikvideo für meine Band \"murx.\" zu unserem Song: Dysutopie. Dieses ist in kompletter Eigenregie entstanden: Vom Ersten Ton bis zum letztem Frame.",
+			role: "Drehbuch, Regie, Kamera, Licht, Recording, Schnitt, Effekte",
 			tools: "Sony ZvE10, Davinci Resolve",
 			videos: [{ label: "Dysutopie ansehen", url: "https://www.youtube.com/embed/RoTaxLABBXI?list=RDRoTaxLABBXI" }]
 		},
