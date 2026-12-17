@@ -1,6 +1,22 @@
 (() => {
 	"use strict";
 
+	// BACKGROUND POLAROID CONTENT: Change the image path in the matching slot below to switch a background Polaroid.
+	// The HTML in index.html is a fallback for each slot; JavaScript applies these 11 paths on startup.
+	// Keep the 11 slots in order. Paths should point to files inside images/.
+	const backgroundPhotos = [
+		{ image: "images/Kopie von wienerneustadt-32.jpg" },
+		{ image: "images/Kopie von LessonerHannover-03.jpg" },
+		{ image: "images/CorefestBerlin00086409.jpg" },
+		{ image: "images/bw-3.jpg" },
+		{ image: "images/bw-1.jpg" },
+		{ image: "images/bw-2.jpg" },
+		{ image: "images/Kopie von Bndfotosfrachter-19.jpg" },
+		{ image: "images/Kopie von Fürth-02.jpg" },
+		{ image: "images/lessonerchemnitz-06-2.jpg" },
+		{ image: "images/frachter.jpg" },
+		{ image: "images/CorefestBerlin00086479.jpg" }
+	];
 	// PROJECT CONTENT: Each entry below controls one Polaroid.
 	// Change title/date/category/description/role/tools for text, image for its photo, and videos[].url for its clip.
 	// Empty role/tools fields show placeholders in the project popup.
@@ -244,6 +260,10 @@
 
 	const wall = document.getElementById("polaroid-wall");
 	const roomWall = document.querySelector(".room-wall");
+	backgroundPhotos.forEach((backgroundPhoto, index) => {
+		const photo = roomWall.querySelector(`.room-photo--${index + 1}`);
+		if (photo) photo.querySelector("img").src = backgroundPhoto.image;
+	});
 	const drawingCanvas = document.getElementById("drawing-canvas");
 	const drawingTool = document.getElementById("drawing-tool");
 	const resetPolaroidsButtons = Array.from(document.querySelectorAll(".reset-layout-button"));
