@@ -17,17 +17,27 @@
 			videos: [{ label: "Die Alte Leier ansehen", url: "https://drive.google.com/file/d/1wc9IwZt5WFN5PhTPXfICWKMQncMKfk1C/preview" }]
 		},
 		{
+			title: "Murx. - Dysutopie",
+			date: "März 2026",
+			category: "Musikvideo",
+			image: "images/murxdysutopie.jpg",
+			description: "Ein Musikvideo für meine Band \"murx.\" zu unserem Song: Dysutopie.",
+			role: "Drehbuch, Regie, Kamera, Schnitt, Effekte",
+			tools: "Sony ZvE10, Davinci Resolve",
+			videos: [{ label: "Dysutopie ansehen", url: "https://www.youtube.com/embed/RoTaxLABBXI?list=RDRoTaxLABBXI" }]
+		},
+		{
 			title: "Frachter - Umarella",
 			date: "April 2026",
 			category: "Musikvideo",
 			image: "images/FrachterUmarella.jpg",
-			description: "Ein weiteres Musikvideo für die Band Frachter zu ihrem Song: Umarella. Vom 2025 ersschienen Album \"Es wird gleich besser\".",
+			description: "Ein weiteres Musikvideo für die Band Frachter zu ihrem Song: Umarella. Vom 2025 erschienen Album \"Es wird gleich besser\".",
 			role: "Drehbuch, Regie, Kamera, Schnitt, Effekte",
 			tools: "Sony ZvE10, Davinci Resolve",
 			videos: [{ label: "Umarella ansehen", url: "https://www.youtube.com/embed/IpWZhhC5AE8?list=RDIpWZhhC5AE8" }]
 		},
 		{
-			title: "Frachter -Keine Szene machen",
+			title: "Frachter - Keine Szene machen",
 			date: "September 2025",
 			category: "Musikvideo",
 			image: "images/keineszene.jpg",
